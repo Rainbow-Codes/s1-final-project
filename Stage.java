@@ -1,13 +1,26 @@
 import java.awt.*;
-import java.awt.event.*;
 import javax.swing.*;
 
 public class Stage extends JFrame {
 
+    private Image backgroundImage;
+    private int width = 1200;
+    private int height = 800;
+    private final JPanel regularScreen = new JPanel() {
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
+    }
+};
+    
     public Stage() {
-        setTitle("Simple Graphics");
-        setSize(600, 400);
+        setTitle("Main Stage");
+        setSize(width, height);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setContentPane(regularScreen);
         setVisible(true);
     }
 
@@ -15,14 +28,14 @@ public class Stage extends JFrame {
         super.paint(g);
     }
 
-    public void ShowQuestion(){
+    public void ShowQuestion(Question q, int num){
 
         JFrame f;
         JLabel l;
 
-        f = new JFrame("Question Number: ");
+        f = new JFrame("Question Number: "+num);
 
-        l = new JLabel("panel label");
+        l = new JLabel("Question Number: "+num);
 
         JPanel p = new JPanel();
         p.setLayout(new GridBagLayout());
@@ -55,8 +68,7 @@ public class Stage extends JFrame {
 	    c.gridx = 1;
 	    c.gridy = 2;
 	    p.add(b3, c);
-        // setbackground o
-        // setbackground of panel
+
         p.setBackground(Color.red);
 
         // Adding panel to frame
@@ -68,7 +80,7 @@ public class Stage extends JFrame {
         f.setVisible(true);
     }
 
-    public void playVideo(String filePath) {
+    public void playMedia(String filePath) {
     ImageIcon gif = new ImageIcon(filePath);
 
     JPanel video = new JPanel() {
@@ -78,9 +90,23 @@ public class Stage extends JFrame {
             g.drawImage(gif.getImage(), 0, 0, getWidth(), getHeight(), this);
         }
     };
-
     setContentPane(video);
     revalidate();
     repaint();
-}
+    }
+
+    public void standardOp() {
+        setContentPane(regularScreen);
+        revalidate();
+        repaint();
+    }
+
+    public void newText(String text){
+
+    }
+
+    public void setBckgrd(String filePath) {
+        backgroundImage = new ImageIcon(filePath).getImage();
+        regularScreen.repaint();
+    }
 }
