@@ -18,4 +18,12 @@ public class Question{
     public boolean check(int choice){
         return choice == indexOfAns;
     }
+
+    public String getText() {
+        return q;
+    }
+
+    public ArrayList<String> getAnswers() {
+        return new ArrayList<>(a);
+    }
 }
